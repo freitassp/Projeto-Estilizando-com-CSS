@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caça-Palavras - Educação Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main>
+        <h1>CAÇA-PALAVRAS
+            <span>| Educação Digital, Programação e Robótica</span>
+        </h1>
+
+        <p class="instrucao">
+            Encontre as palavras e utilize suas classes CSS
+            para destacá-las com uma cor de fundo.
+        </p>
+
+        <div class="conteudo">
+            <div class="grade-container">
+                <table id="tabuleiro">
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="editor">
+                <h2>Palavras para encontrar</h2>
+                <div id="listaPalavras"></div>
+
+                <h2>Editor CSS</h2>
+                <textarea id="cssInput" placeholder="Escreva seu código CSS aqui...
+
+Exemplo:
+
+.algoritmo {
+    background-color: yellow;
+}"></textarea>
+            </div>
+        </div>
+    </main>
+
+<script>
+const LINHAS = 20;
+const COLUNAS = 30;
+
+const palavras = [
+    "ALGORITMO",
+    "CODIGO",
+    "LOGICA",
+    "PYTHON",
+    "JAVASCRIPT",
+    "HTML",
+    "CSS",
+    "SCRATCH",
+    "VARIAVEL",
+    "FUNCAO",
+    "COMANDO",
+    "PROGRAMA",
+    "ARDUINO",
+    "SENSOR",
+    "ATUADOR",
+    "MOTOR",
+    "CIRCUITO",
+    "ELETRONICA",
+    "AUTOMACAO",
+    "PROTOTIPO",
+    "LED",
+    "BLUETOOTH",
+    "ESP32",
+    "MICROBIT",
+    "DIGITAL",
+    "INTERNET",
+    "SEGURANCA",
+    "PRIVACIDADE",
+    "SENHA",
+    "DADOS",
+    "NUVEM",
+    "TECNOLOGIA",
+    "INTELIGENCIAARTIFICIAL",
+    "INOVACAO",
+    "ROBOTICA",
+    "PROGRAMACAO"
+];
+
+const direcoes = [
+    [0, 1],   // Horizontal
+    [1, 0],   // Vertical
+    [1, 1]    // Diagonal
+];
+
+const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+let grade = [];
+let posicoes = {};
+
+function criarGrade() {
+    grade = Array.from(
+        { length: LINHAS },
+        () => Array.from(
+            { length: COLUNAS },
+            () => ({ letra: "", classes: [] })
+        )
+    );
+}
+
+function embaralhar(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+function inserirPalavra(palavra) {
+    const tentativas = 1000;
+
+    for (let tentativa = 0; tentativa < tentativas; tentativa++) {
+
+        const [dr, dc] = direcoes[
+            Math.floor(Math.random() * direcoes.length)
+        ];
+
+        const linha = Math.floor(Math.random() * LINHAS);
+        const coluna = Math.floor(Math.random() * COLUNAS);
+
+        const ultimaLinha = linha + (palavra.length - 1) * dr;
+        const ultimaColuna = coluna + (palavra.length - 1) * dc;
+
+        if (ultimaLinha >= LINHAS || ultimaColuna >= COLUNAS) {
+            continue;
+        }
+
+        let valido = true;
+
+        for (let i = 0; i < palavra.length; i++) {
+            const celula = grade[linha + i * dr][coluna + i * dc];
+
+            if (
+                celula.letra !== "" &&
+                celula.letra !== palavra[i]
+            ) {
+                valido = false;
+                break;
+            }
+        }
+
+        if (!valido) continue;
+
+        const classe = palavra.toLowerCase();
+
+        for (let i = 0; i < palavra.length; i++) {
+            const l = linha + i * dr;
+            const c = coluna + i * dc;
+
+            grade[l][c].letra = palavra[i];
+            grade[l][c].classes.push(classe);
+        }
+
+        posicoes[palavra] = true;
+        return true;
+    }
+
+    return false;
+}
+
+function gerarCacaPalavras() {
+    criarGrade();
+
+    posicoes = {};
+
+    // Palavras maiores são posicionadas primeiro
+    const organizadas = [...palavras].sort(
+        (a, b) => b.length - a.length
+    );
+
+    for (const palavra of organizadas) {
+        if (!inserirPalavra(palavra)) {
+            console.warn("Não foi possível inserir:", palavra);
+        }
+    }
+
+    for (let l = 0; l < LINHAS; l++) {
+        for (let c = 0; c < COLUNAS; c++) {
+            if (!grade[l][c].letra) {
+                grade[l][c].letra =
+                    alfabeto[Math.floor(Math.random() * alfabeto.length)];
+            }
+        }
+    }
+
+    mostrarGrade();
+    mostrarPalavras();
+}
+
+function mostrarGrade() {
+    const tbody = document.querySelector("#tabuleiro tbody");
+    tbody.innerHTML = "";
+
+    for (let l = 0; l < LINHAS; l++) {
+        const tr = document.createElement("tr");
+
+        for (let c = 0; c < COLUNAS; c++) {
+            const td = document.createElement("td");
+
+            td.textContent = grade[l][c].letra;
+            td.classList.add(`row-${l + 1}`, `col-${c + 1}`);
+
+            grade[l][c].classes.forEach(classe => {
+                td.classList.add(classe);
+            });
+
+            tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+    }
+}
+
+function mostrarPalavras() {
+    const lista = document.getElementById("listaPalavras");
+
+    lista.innerHTML = "";
+
+    palavras.forEach(palavra => {
+        const item = document.createElement("span");
+        item.textContent = palavra;
+        lista.appendChild(item);
+    });
+}
+
+// Editor de CSS em tempo real
+const cssInput = document.getElementById("cssInput");
+
+const estilo = document.createElement("style");
+document.head.appendChild(estilo);
+
+cssInput.addEventListener("input", () => {
+    estilo.textContent = cssInput.value;
+});
+
+// Inicia a atividade
+gerarCacaPalavras();
+
+</script>
+</body>
+</html>

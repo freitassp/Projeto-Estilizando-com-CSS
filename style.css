@@ -1,0 +1,109 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    font-family: "Kanit", sans-serif;
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+h1 span {
+    font-size: 19px;
+    font-weight: 300;
+}
+
+.instrucao {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.conteudo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.grade-container {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    margin: auto;
+    background-color: white;
+}
+
+td {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 15px;
+    color: #333;
+    font-weight: bold;
+    padding: 2px;
+}
+
+.editor {
+    width: 380px;
+    max-width: 100%;
+}
+
+.editor h2 {
+    font-size: 19px;
+    color: #333;
+}
+
+#listaPalavras {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+#listaPalavras span {
+    background-color: #e5e5e5;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#cssInput {
+    width: 100%;
+    height: 350px;
+    padding: 15px;
+    font-family: monospace;
+    font-size: 15px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    resize: vertical;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    .editor {
+        width: 100%;
+    }
+}
